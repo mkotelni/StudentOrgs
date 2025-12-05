@@ -1,0 +1,18 @@
+<h1>Clubs</h1>
+
+There are <%= @clubs.count %> clubs on Campus!<br><br>
+
+<%= link_to "New Club", new_club_path %>
+
+<ul>
+  <% @clubs.each do |club| %>
+    <li><%= link_to club.name, club %></li>
+  <% end %>
+</ul>
+
+<h2>Students</h2>
+
+There are <%= @student.count %> students registered<br><br>
+
+<%= link_to "New Student", new_student_path %>
+<%= render "students/list", students: @student%>

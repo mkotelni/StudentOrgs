@@ -1,0 +1,19 @@
+<h1 style="margin-bottom: 20px; border bottom: 1px solid #ccc; padding-bottom: 10px;"><%= @club.name %></h1>
+<p><%= @club.description %></p>
+
+<h2>Members</h2>
+<ul>
+  <% @club.memberships.includes(:student).each do |membership| %>
+    <li>
+      <%= link_to membership.student.name, membership.student %>
+      <%= membership.role %><br>
+      <%= link_to "Edit", edit_membership_path(membership) %>
+      <%= button_to "Delete", membership_path(membership), method: :delete, data: { confirm: "Do you want to remove this student from this club?"} %>
+      
+    </li>
+  <% end %>
+</ul>
+
+<%= link_to "Edit", edit_club_path(@club) %>
+<%= link_to "Back", clubs_path %>
+

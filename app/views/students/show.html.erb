@@ -1,0 +1,26 @@
+<h1><%= @student.name %></h1>
+
+<h2>Clubs the student belongs to:</h2>
+<ul>
+  <% @student.clubs.each do |club| %>
+    <li><%= link_to club.name, club %></li>
+  <% end %>
+</ul>
+
+<h3>Add to Club</h3>
+<%= form_with model: Membership.new do |f|%>
+
+  <%= f.hidden_field :student_id, value: @student.id%>
+  <%= f.collection_select :club_id, Club.all, :id, :name %><br><br>
+
+  <%= f.label :role %><br>
+  <%= f.text_field :role %><br><br>
+
+  <%= f.submit "Add Membership "%>
+
+<% end %>
+
+<ul>
+  <li><%= link_to "Edit", edit_student_path(@student) %></li>
+  <li><%= link_to "Back to Home", clubs_path %></li>
+</ul>
